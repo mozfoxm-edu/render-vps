@@ -1,0 +1,9 @@
+FROM ubuntu:22.04
+
+RUN apt update && apt install -y openssh-server curl wget sudo
+RUN useradd -m ops && echo "ops:123456" | chpasswd && adduser ops sudo
+RUN mkdir /var/run/sshd
+
+EXPOSE 22
+
+CMD ["/usr/sbin/sshd", "-D"]
